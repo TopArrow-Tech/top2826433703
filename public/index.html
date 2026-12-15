@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>点菜宝</title>
+  <style>
+    :root { --red: #e03a2f; --red-dark: #b82a21; --ink: #24201e; --ink-3: #948a84; --bg: #f7f4f0; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 25% 20%, #fbe9e4, var(--bg) 60%);
+      color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      padding: 24px;
+    }
+    .wrap { width: 100%; max-width: 760px; }
+    .brand { display: flex; align-items: center; gap: 16px; margin-bottom: 26px; }
+    .brand img { width: 68px; height: 68px; border-radius: 16px; box-shadow: 0 10px 24px rgba(200,70,50,.22); }
+    .brand h1 { margin: 0; font-size: 26px; letter-spacing: 2px; }
+    .brand p { margin: 5px 0 0; color: var(--ink-3); font-size: 13px; }
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card {
+      display: block; background: #fff; border-radius: 16px; padding: 22px;
+      box-shadow: 0 10px 30px rgba(70,45,35,.09); text-decoration: none; color: inherit;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 16px 36px rgba(70,45,35,.14); }
+    .card .tag { font-size: 11px; color: var(--red); letter-spacing: 1px; }
+    .card b { display: block; font-size: 18px; margin: 8px 0 6px; }
+    .card span { font-size: 13px; color: var(--ink-3); line-height: 1.6; }
+    .hint { margin-top: 22px; font-size: 12.5px; color: var(--ink-3); line-height: 1.8; }
+    @media (max-width: 640px) { .cards { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <img src="./icon.png" alt="门店图标" onerror="this.style.display='none'">
+      <div>
+        <h1 id="shopTitle">点菜宝</h1>
+        <p>本机点餐 · 门店管理</p>
+      </div>
+    </div>
+    <div class="cards">
+      <a class="card" href="./customer/">
+        <div class="tag">顾客端</div>
+        <b>开始点餐</b>
+        <span>选桌点餐：在这台电脑上选中桌台后即可浏览菜单、下单、加菜和查看进度。</span>
+      </a>
+      <a class="card" href="./admin/">
+        <div class="tag">管理端</div>
+        <b>门店后台</b>
+        <span>订单、菜品、桌台、导出与小票打印。用门店账号登录后即可自助维护。</span>
+      </a>
+    </div>
+    <div class="hint">
+      数据保存在本机的应用数据目录里，删掉该目录即可回到初始状态。<br>
+      顾客端也可以在地址后面带上桌台链接直接进入指定桌台（后台桌台页可复制）。
+    </div>
+  </div>
+  <script>
+    // 设置过门店名称就用店名，没设置过保留应用名
+    fetch('/api/shop').then((r) => r.json()).then((d) => {
+      var name = d && d.data && d.data.shopName;
+      if (!name) return;
+      document.getElementById('shopTitle').textContent = name;
+      document.title = name;
+    }).catch(function () {});
+  </script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "id": "top2826433703",
+  "name": "点菜宝",
+  "name_en": "TableBite",
+  "description": "餐厅桌台点单与门店管理：顾客端按桌台下单，后台管菜品、订单与桌台，打印小票、导出订单。",
+  "min_platform_version": null,
+  "runtime": {
+    "type": "node",
+    "min_version": "24",
+    "extensions": []
+  },
+  "database": {
+    "type": "sqlite"
+  },
+  "entry": {
+    "public_dir": "",
+    "main": "server/main.js",
+    "router": null,
+    "health": "/__health",
+    "index": null
+  },
+  "scripts": {
+    "install": null,
+    "migrate": null,
+    "uninstall": null
+  },
+  "data": {
+    "dirs": [],
+    "schema_version": null
+  },
+  "startup": {
+    "auto_start": false
+  },
+  "ui": {
+    "icon": null,
+    "open_mode": "app_window",
+    "window": null
+  },
+  "author": null,
+  "license": null,
+  "homepage": null
+}
